@@ -13,14 +13,14 @@
     "upgrade": "pnpm self-update && npx nuxt upgrade --dedupe && pnpm up && pnpm lint"
   },
   "dependencies": {
-    "@iconify-json/lucide": "^1.2.160",
-    "@iconify-json/simple-icons": "^1.2.104",
-    "@iconify-json/vscode-icons": "^1.2.100",
+    "@iconify-json/lucide": "^1.2.164",
+    "@iconify-json/simple-icons": "^1.2.105",
+    "@iconify-json/vscode-icons": "^1.2.104",
     "@nuxt/content": "^3.17.0",
     "@nuxt/image": "^2.2.1",
     "@nuxt/ui": "^4.13.1",
     "better-sqlite3": "^12.11.1",
-    "nuxt": "^4.7.0",
+    "nuxt": "^4.7.1",
     "nuxt-llms": "0.2.0",
     "nuxt-og-image": "^6.10.4"
   },
@@ -29,7 +29,7 @@
     "@takumi-rs/core": "^0.73.1",
     "eslint": "^10.16.0",
     "typescript": "^5.9.3",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.4.0"
   },
   "resolutions": {
     "unimport": "4.1.1"
