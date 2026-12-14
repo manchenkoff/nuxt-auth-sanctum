@@ -1,5 +1,6 @@
 import { type ComputedRef, type Ref, computed } from 'vue'
 import { trimTrailingSlash } from '../utils/formatter'
+import { getByPath } from '../utils/getByPath'
 import { IDENTITY_LOADED_KEY } from '../utils/constants'
 import { useSanctumClient } from './useSanctumClient'
 import { useSanctumUser } from './useSanctumUser'
@@ -109,7 +110,7 @@ export const useSanctumAuth = <T>(): SanctumAuth<T> => {
       body: credentials,
     }
 
-    const response = await client<TokenResponse>(
+    const response = await client<unknown>(
       config.endpoints.login,
       fetchOptions as SanctumFetchOptions<'json', unknown>,
     )
@@ -119,11 +120,14 @@ export const useSanctumAuth = <T>(): SanctumAuth<T> => {
         throw new Error('`sanctum.tokenStorage` is not defined in app.config.ts')
       }
 
-      if (response.token === undefined) {
-        throw new Error('Token was not returned from the API')
+      const path = config.token?.responsePath ?? 'token'
+      const token = getByPath(response, path)
+
+      if (typeof token !== 'string' || token.trim() === '') {
+        throw new Error(`A valid token was not returned from the API at path "${path}"`)
       }
 
-      await appConfig.tokenStorage.set(nuxtApp, response.token)
+      await appConfig.tokenStorage.set(nuxtApp, token)
     }
 
     if (fetchIdentity) {
