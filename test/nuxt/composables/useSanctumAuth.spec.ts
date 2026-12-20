@@ -341,7 +341,7 @@ describe('useSanctumAuth', () => {
   })
 
   it.each([undefined, null, 42, true, {}, '', '   '])('login - rejects invalid token %j before storage', async (value) => {
-    stubConfigMock({ mode: 'token', token: { responsePath: 'data.token' } })
+    stubConfigMock({ mode: 'token', tokenPath: 'data.token' })
     fetchSpy.mockResolvedValueOnce({ data: value === undefined ? {} : { token: value } })
     const set = vi.fn()
     useSanctumTokenStorage({ get: vi.fn(), set })
@@ -354,8 +354,8 @@ describe('useSanctumAuth', () => {
   it.each([
     ['access_token', { access_token: ' abc ' }],
     ['data.access_token', { data: { access_token: ' abc ' } }],
-  ] as const)('login - stores the token at %s and returns the original response', async (responsePath, response) => {
-    stubConfigMock({ mode: 'token', token: { responsePath } })
+  ] as const)('login - stores the exact token at %s and returns the original response', async (tokenPath, response) => {
+    stubConfigMock({ mode: 'token', tokenPath })
     fetchSpy.mockResolvedValueOnce(response)
     const set = vi.fn()
     useSanctumTokenStorage({ get: vi.fn(), set })
@@ -365,7 +365,7 @@ describe('useSanctumAuth', () => {
   })
 
   it('login - ignores the token path in cookie mode', async () => {
-    stubConfigMock({ mode: 'cookie', token: { responsePath: 'data.token' } })
+    stubConfigMock({ mode: 'cookie', tokenPath: 'data.token' })
     const response = { success: true }
     fetchSpy.mockResolvedValueOnce(response)
     const set = vi.fn()

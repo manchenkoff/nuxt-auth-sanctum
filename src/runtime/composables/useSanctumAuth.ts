@@ -18,10 +18,6 @@ export interface SanctumAuth<T> {
   refreshIdentity: () => Promise<void>
 }
 
-export type TokenResponse = {
-  token?: string
-}
-
 /**
  * Provides authentication methods for Laravel Sanctum
  *
@@ -120,7 +116,7 @@ export const useSanctumAuth = <T>(): SanctumAuth<T> => {
         throw new Error('`sanctum.tokenStorage` is not defined in app.config.ts')
       }
 
-      const path = config.token?.responsePath ?? 'token'
+      const path = config.tokenPath ?? 'token'
       const token = getByPath(response, path)
 
       if (typeof token !== 'string' || token.trim() === '') {

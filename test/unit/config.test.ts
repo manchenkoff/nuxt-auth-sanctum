@@ -8,7 +8,7 @@ describe('default config', () => {
     expect(defaultModuleOptions).toStrictEqual({
       baseUrl: 'http://localhost:80',
       mode: 'cookie',
-      token: { responsePath: 'token' },
+      tokenPath: 'token',
       userStateKey: 'sanctum.user.identity',
       redirectIfAuthenticated: false,
       redirectIfUnauthenticated: false,
@@ -67,7 +67,7 @@ describe('config merging', () => {
 
     expect(merged.baseUrl).toBe('https://api.example.com')
     expect(merged.mode).toBe('token')
-    expect(merged.token?.responsePath).toBe('token')
+    expect(merged.tokenPath).toBe('token')
     expect(merged.logLevel).toBe(defaultModuleOptions.logLevel)
 
     expect(merged.endpoints!.csrf).toBe(defaultModuleOptions.endpoints!.csrf)
