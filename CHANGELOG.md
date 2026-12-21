@@ -1,6 +1,23 @@
 # Changelog
 
 
+## v3.2.0
+
+[compare changes](https://github.com/manchenkoff/nuxt-auth-sanctum/compare/v3.1.5...v3.2.0)
+
+### 🚀 Enhancements
+
+- Support configurable token response path ([#764](https://github.com/manchenkoff/nuxt-auth-sanctum/pull/764))
+
+### 🏡 Chore
+
+- **deps-dev:** Bump happy-dom from 20.14.6 to 21.0.4 in the npm_and_yarn group across 1 directory ([#729](https://github.com/manchenkoff/nuxt-auth-sanctum/pull/729))
+- **deps-dev:** Bump @nuxt/devtools from 3.4.4 to 4.0.0 ([#736](https://github.com/manchenkoff/nuxt-auth-sanctum/pull/736))
+
+### ❤️ Contributors
+
+- Adedaramola Adetimehin ([@oxiginedev](https://github.com/oxiginedev))
+
 ## v3.1.5
 
 [compare changes](https://github.com/manchenkoff/nuxt-auth-sanctum/compare/v3.1.4...v3.1.5)
