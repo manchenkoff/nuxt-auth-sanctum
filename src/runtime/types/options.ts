@@ -158,7 +158,7 @@ export interface PublicModuleOptions {
    * @default 'token'
    * @example 'data.access_token'
    */
-  tokenPath?: string
+  tokenPath: string
   /**
    * The URL of the current application to use in the Referrer header. (Optional)
    * @default useRequestURL().origin

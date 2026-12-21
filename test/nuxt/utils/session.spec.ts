@@ -17,6 +17,7 @@ const
   CONFIG: ModuleOptions = {
     baseUrl: '/',
     mode: 'cookie',
+    tokenPath: 'token',
     userStateKey: 'sanctum.user.identity',
     redirectIfAuthenticated: false,
     redirectIfUnauthenticated: false,

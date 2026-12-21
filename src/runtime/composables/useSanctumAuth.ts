@@ -116,11 +116,10 @@ export const useSanctumAuth = <T>(): SanctumAuth<T> => {
         throw new Error('`sanctum.tokenStorage` is not defined in app.config.ts')
       }
 
-      const path = config.tokenPath ?? 'token'
-      const token = getByPath(response, path)
+      const token = getByPath(response, config.tokenPath)
 
       if (typeof token !== 'string' || token.trim() === '') {
-        throw new Error(`A valid token was not returned from the API at path "${path}"`)
+        throw new Error(`A valid token was not returned from the API at path "${config.tokenPath}"`)
       }
 
       await appConfig.tokenStorage.set(nuxtApp, token)
