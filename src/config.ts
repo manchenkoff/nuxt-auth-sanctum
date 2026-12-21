@@ -3,6 +3,7 @@ import type { ModuleOptions } from './runtime/types/options'
 export const defaultModuleOptions: ModuleOptions = {
   baseUrl: 'http://localhost:80',
   mode: 'cookie',
+  tokenPath: 'token',
   userStateKey: 'sanctum.user.identity',
   redirectIfAuthenticated: false,
   redirectIfUnauthenticated: false,

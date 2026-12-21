@@ -154,6 +154,12 @@ export interface PublicModuleOptions {
    */
   mode: 'cookie' | 'token'
   /**
+   * Dot-separated path to the token in the login response.
+   * @default 'token'
+   * @example 'data.access_token'
+   */
+  tokenPath: string
+  /**
    * The URL of the current application to use in the Referrer header. (Optional)
    * @default useRequestURL().origin
    */

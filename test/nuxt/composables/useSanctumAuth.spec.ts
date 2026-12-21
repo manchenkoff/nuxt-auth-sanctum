@@ -20,6 +20,7 @@ const
   CONFIG: ModuleOptions = {
     baseUrl: '/',
     mode: 'cookie',
+    tokenPath: 'token',
     userStateKey: 'sanctum.user.identity',
     redirectIfAuthenticated: false,
     redirectIfUnauthenticated: false,
@@ -340,30 +341,39 @@ describe('useSanctumAuth', () => {
       .toThrow('`sanctum.tokenStorage` is not defined in app.config.ts')
   })
 
-  it('login - throws error if token is not returned from the API', async () => {
-    registerEndpoint('/api/login-no-token', () => ({}))
+  it.each([undefined, null, 42, true, {}, '', '   '])('login - rejects invalid token %j before storage', async (value) => {
+    stubConfigMock({ mode: 'token', tokenPath: 'data.token' })
+    fetchSpy.mockResolvedValueOnce({ data: value === undefined ? {} : { token: value } })
+    const set = vi.fn()
+    useSanctumTokenStorage({ get: vi.fn(), set })
 
-    stubConfigMock({
-      mode: 'token',
-      endpoints: {
-        login: '/api/login-no-token',
-      },
-    })
+    await expect(useSanctumAuth().login(USER_CREDENTIALS))
+      .rejects.toThrow('A valid token was not returned from the API at path "data.token"')
+    expect(set).not.toHaveBeenCalled()
+  })
 
-    const
-      getTokenMock = vi.fn(),
-      setTokenMock = vi.fn()
+  it.each([
+    ['access_token', { access_token: ' abc ' }],
+    ['data.access_token', { data: { access_token: ' abc ' } }],
+  ] as const)('login - stores the exact token at %s and returns the original response', async (tokenPath, response) => {
+    stubConfigMock({ mode: 'token', tokenPath })
+    fetchSpy.mockResolvedValueOnce(response)
+    const set = vi.fn()
+    useSanctumTokenStorage({ get: vi.fn(), set })
 
-    useSanctumTokenStorage({
-      get: getTokenMock,
-      set: setTokenMock,
-    })
+    await expect(useSanctumAuth().login(USER_CREDENTIALS, false)).resolves.toBe(response)
+    expect(set).toHaveBeenCalledExactlyOnceWith(useNuxtApp(), ' abc ')
+  })
 
-    const { login } = useSanctumAuth()
+  it('login - ignores the token path in cookie mode', async () => {
+    stubConfigMock({ mode: 'cookie', tokenPath: 'data.token' })
+    const response = { success: true }
+    fetchSpy.mockResolvedValueOnce(response)
+    const set = vi.fn()
+    useSanctumTokenStorage({ get: vi.fn(), set })
 
-    await expect(login(USER_CREDENTIALS))
-      .rejects
-      .toThrow('Token was not returned from the API')
+    await expect(useSanctumAuth().login(USER_CREDENTIALS, false)).resolves.toBe(response)
+    expect(set).not.toHaveBeenCalled()
   })
 
   it('login - sets token from response in token mode', async () => {
