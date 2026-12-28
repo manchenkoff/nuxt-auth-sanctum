@@ -48,7 +48,7 @@
     "pathe": "^2.0.3"
   },
   "devDependencies": {
-    "@nuxt/devtools": "^4.3.0",
+    "@nuxt/devtools": "^4.4.0",
     "@nuxt/eslint-config": "^1.17.0",
     "@nuxt/kit": "^4.7.1",
     "@nuxt/module-builder": "^1.0.4",
@@ -65,7 +65,7 @@
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
     "vue": "^3.5.48",
-    "vue-tsc": "^3.4.3"
+    "vue-tsc": "^3.4.4"
   },
   "packageManager": "pnpm@12.4.1"
 }
